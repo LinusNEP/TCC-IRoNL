@@ -106,7 +106,7 @@ services:
         source /root/catkin_ws/devel/setup.bash &&
         source /root/catkin_ws/TCC-IRoNLEnv/bin/activate &&
         sleep 25 &&
-        roslaunch tcc_ros chatGUI_SR.launch
+        roslaunch tcc_ros chatGUI.launch
       "
     depends_on:
       - llm-backend

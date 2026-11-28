@@ -1,5 +1,5 @@
 # Self-contained Gazebo image.
-# Does NOT depend on a pre-built tcc-ironl-base image, so this Dockerfile can be built directly by docker compose without any ordering tricks.
+# Does NOT depend on a pre-built tcc-ironl-base image, so this Dockerfile can be built directly by docker compose.
 FROM nvidia/cuda:11.8.0-cudnn8-devel-ubuntu20.04
 
 # Prevent interactive prompts during build
@@ -18,11 +18,15 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     software-properties-common \
     && rm -rf /var/lib/apt/lists/*
 
-# ROS Noetic apt repository and GPG key
-RUN sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" \
-        > /etc/apt/sources.list.d/ros-latest.list' \
-    && curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.asc \
-        | apt-key add -
+# ROS Noetic apt repository and signing key, installed with the ros-apt-source package, which keeps the key up to date through apt.
+# https://discourse.openrobotics.org/t/ros-signing-key-migration-guide/43937
+RUN export ROS_APT_SOURCE_VERSION=$(curl -s https://api.github.com/repos/ros-infrastructure/ros-apt-source/releases/latest \
+        | grep -F "tag_name" | awk -F'"' '{print $4}') \
+    && curl -L -s -o /tmp/ros-apt-source.deb \
+        "https://github.com/ros-infrastructure/ros-apt-source/releases/download/${ROS_APT_SOURCE_VERSION}/ros-apt-source_${ROS_APT_SOURCE_VERSION}.$(. /etc/os-release && echo $VERSION_CODENAME)_all.deb" \
+    && apt-get update \
+    && apt-get install -y /tmp/ros-apt-source.deb \
+    && rm -f /tmp/ros-apt-source.deb
 
 # ROS Noetic core + Gazebo + simulation-specific dependencies
 RUN apt-get update && apt-get install -y --no-install-recommends \

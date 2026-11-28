@@ -2,7 +2,9 @@
 set -e
 
 # Find the workspace root.
+# Run from the catkin workspace: bash src/TCC-IRoNL/install_python_deps.sh
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_DIR="$SCRIPT_DIR"
 WORKSPACE_DIR="$(cd "$SCRIPT_DIR/../.." && pwd)"
 VENV_DIR="$WORKSPACE_DIR/TCC-IRoNLEnv"
 
@@ -62,24 +64,28 @@ pip install "torch==2.0.1+cu118" "torchvision==0.15.2+cu118" \
 pip install "git+https://github.com/facebookresearch/segment-anything.git"
 
 # LLM provider SDKs
-pip install "openai>=1.0.0"
+pip install "openai>=1.40"
 pip install "google-generativeai"   # Gemini
 pip install "anthropic"             # Claude
 
 # ROS Python bridge
 pip install rospkg catkin_pkg
 
-# Computer vision
-pip install opencv-python Pillow numpy
+# Perception node (vlm_node_SAM.py): CLIP via transformers, Kalman tracking, geometry
+pip install opencv-python Pillow numpy scipy filterpy transformers
 
-# Audio (for voice input)
-pip install SpeechRecognition PyAudio gTTS
+# Destination matching (destination_resolver.py)
+pip install rapidfuzz sentence-transformers
 
-# Web framework for the chat GUI
-pip install flask flask-socketio
+# Voice input and speech output for the Tk chat GUI (chatGUI_SR.py)
+pip install SpeechRecognition PyAudio gTTS pyttsx3
 
 # Misc utilities
 pip install pyyaml python-dotenv requests tqdm
+
+# The TCC-IRoNL toolkit itself (tcc_ironl/), which the tcc_ros nodes import.
+# Installed in editable mode, so changes to tcc_ironl/ take effect without reinstalling.
+pip install -e "$REPO_DIR[all]"
 
 echo ""
 echo "=========================================="
@@ -92,4 +98,5 @@ echo ""
 echo "To verify the install:"
 echo "  python -c \"import torch; print('PyTorch:', torch.__version__)\""
 echo "  python -c \"import openai; print('OpenAI:', openai.__version__)\""
+echo "  tcc-ironl doctor"
 echo ""

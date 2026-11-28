@@ -1,0 +1,26 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # 3.8 is the Python of ROS Noetic; both versions run in python:*-slim containers.
+        python: ["3.8", "3.12"]
+    container: python:${{ matrix.python }}-slim
+    steps:
+      - run: apt-get update && apt-get install -y --no-install-recommends git
+      - uses: actions/checkout@v4
+      - run: pip install -e ".[test]"
+      - run: pytest -q
+      - run: tcc-ironl parse "Move forward 1 meter; Stop."

@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tcc-ironl"
+dynamic = ["version"]
+description = "TCC-IRoNL toolkit: the ROS-free language layer of 'The Conversation is the Command' (HRI '24)"
+readme = "README.md"
+requires-python = ">=3.8"
+# Table form keeps the package installable with the setuptools versions available
+# for Python 3.8, the Python of ROS Noetic.
+license = { text = "CC-BY-4.0" }
+authors = [{ name = "Linus Nwankwo" }, { name = "Elmar Rueckert" }]
+keywords = ["robotics", "human-robot-interaction", "llm", "vlm", "ros", "natural-language"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "pyyaml>=5.3",
+    "requests>=2.22",
+    "rapidfuzz>=2.0",
+]
+
+[project.optional-dependencies]
+openai = ["openai>=1.40"]
+embeddings = ["sentence-transformers>=2.2"]
+all = ["openai>=1.40", "sentence-transformers>=2.2"]
+test = ["pytest>=7"]
+docs = ["sphinx>=7", "sphinx-rtd-theme>=2", "myst-parser>=2", "sphinx-copybutton"]
+
+[project.scripts]
+tcc-ironl = "tcc_ironl.cli:main"
+
+[project.urls]
+Homepage = "https://linusnep.github.io/TCC-IRoNL/"
+Documentation = "https://linusnep.github.io/TCC-IRoNL/docs/"
+Repository = "https://github.com/LinusNEP/TCC-IRoNL"
+Issues = "https://github.com/LinusNEP/TCC-IRoNL/issues"
+Paper = "https://doi.org/10.1145/3610978.3640723"
+arXiv = "https://arxiv.org/abs/2401.11838"
+
+[tool.setuptools.dynamic]
+version = { attr = "tcc_ironl.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["tcc_ironl*"]
+
+[tool.setuptools.package-data]
+tcc_ironl = ["data/*.yaml", "data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
