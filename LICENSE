@@ -1,0 +1,14 @@
+TCC-IRoNL: The Conversation is the Command
+Copyright (c) 2024-2026 Linus Nwankwo, Elmar Rueckert,
+Chair of Cyber-Physical Systems, Montanuniversität Leoben
+
+This work, including the code in tcc_ironl/, tcc_ros/, romr_ros/ and Docker/,
+the documentation in docs/ and the project website in website/, is licensed
+under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+
+Summary:  https://creativecommons.org/licenses/by/4.0/
+Full text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Third-party code in this repository keeps its own license:
+  unitree_ros/       BSD 3-Clause License, see unitree_ros/LICENSE
+  ultralytics_ros/   GNU AGPL-3.0, from https://github.com/Alpaca-zip/ultralytics_ros

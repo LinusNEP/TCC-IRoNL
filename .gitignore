@@ -1,4 +1,27 @@
 *.code-workspace
-*.code-workspace
+.vscode/
 unitree_ros/robots/go1_description/meshes/trunk.dae
-tcc_ros/src/tcc_ros/sam_vit_b_01ec64.pth
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# Local environments and secrets
+.env
+TCC-IRoNLEnv/
+
+# Model weights (downloaded with `tcc-ironl download-weights`, never committed)
+models/
+*.pth
+tcc_ros/src/tcc_ros/yolov8n.pt
+
+# Interaction logs written by DataLogger
+robot_log.csv
+
+# Docs build output
+docs/_build/
+_site/

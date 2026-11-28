@@ -1,0 +1,52 @@
+name: Docs
+
+# Builds the GitHub Pages site:
+#   /        the project website (website/, a Google Sites export)
+#   /docs/   the Sphinx documentation (docs/)
+# Pull requests only build; pushes to main deploy.
+# Requires Settings > Pages > Source: "GitHub Actions".
+
+on:
+  push:
+    branches: [main]
+    paths: ["docs/**", "website/**", "Figures/**", "tcc_ironl/**", "pyproject.toml", ".github/workflows/docs.yml"]
+  pull_request:
+    paths: ["docs/**", "website/**", "Figures/**", "tcc_ironl/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[docs]"
+      - run: sphinx-build -W --keep-going -b html docs _site/docs
+      - name: Add the project website at the site root
+        run: cp -r website/. _site/
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
+        with:
+          path: _site
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -20,6 +20,7 @@ from filterpy.kalman import KalmanFilter
 from scipy.spatial import ConvexHull
 from scipy import ndimage
 from segment_anything import sam_model_registry, SamPredictor, SamAutomaticMaskGenerator
+from tcc_ironl.weights import resolve_sam_checkpoint
 from transformers import CLIPProcessor, CLIPModel
 import message_filters
 from sensor_msgs import point_cloud2
@@ -94,15 +95,38 @@ class ObjectTracker:
         self.kf.update(measurement)
 
 class PerceptionModule:
+    @staticmethod
+    def _find_sam_checkpoint(checkpoint, model_type):
+        """Resolve models/sam_checkpoint. An absolute path is used as is; a bare
+        file name is searched for in $SAM_MODEL_PATH, the folders below and the
+        toolkit cache (~/.cache/tcc_ironl, filled by `tcc-ironl download-weights`)."""
+        pkg = rospkg.RosPack().get_path('tcc_ros')
+        search_dirs = [
+            os.path.join(pkg, 'models'),
+            os.path.join(pkg, 'src', 'tcc_ros', 'models'),
+            os.path.join(pkg, 'src', 'tcc_ros'),
+            os.path.join(os.path.dirname(pkg), 'models'),  # <repo>/models (docker-compose mount)
+        ]
+        path = resolve_sam_checkpoint(checkpoint, model_type, search_dirs)
+        if path is None:
+            raise FileNotFoundError(
+                f"SAM checkpoint '{checkpoint or model_type}' not found. Run `tcc-ironl download-weights "
+                f"--model {model_type}`, set SAM_MODEL_PATH, or put the file in one of: "
+                + ", ".join(search_dirs))
+        return path
+
     def __init__(self, data_logger=None):
         self.data_logger = data_logger
         self.listener = tf.TransformListener()
         self.image_manager = ImageManager()
         self.device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
-        self.clip_model = CLIPModel.from_pretrained("openai/clip-vit-base-patch32").to(self.device)
-        self.clip_processor = CLIPProcessor.from_pretrained("openai/clip-vit-base-patch32")
-        sam_checkpoint = rospy.get_param("models/sam_checkpoint", "")
-        self.sam_model = sam_model_registry["vit_b"](checkpoint=sam_checkpoint).to(self.device)
+        clip_name = rospy.get_param("models/clip_model", "openai/clip-vit-base-patch32")
+        self.clip_model = CLIPModel.from_pretrained(clip_name).to(self.device)
+        self.clip_processor = CLIPProcessor.from_pretrained(clip_name)
+        sam_model_type = rospy.get_param("models/sam_model_type", "vit_b")
+        sam_checkpoint = self._find_sam_checkpoint(rospy.get_param("models/sam_checkpoint", ""), sam_model_type)
+        rospy.loginfo(f"Loading SAM {sam_model_type} from {sam_checkpoint}")
+        self.sam_model = sam_model_registry[sam_model_type](checkpoint=sam_checkpoint).to(self.device)
         self.sam_predictor = SamPredictor(self.sam_model)
         self.mask_generator = SamAutomaticMaskGenerator(self.sam_model)
         self.mono_model = torch.hub.load('intel-isl/MiDaS', 'MiDaS_small').to(self.device)

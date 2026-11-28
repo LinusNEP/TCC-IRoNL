@@ -1,0 +1,48 @@
+cff-version: 1.2.0
+message: "If you use TCC-IRoNL in your research, please cite the corresponding paper below."
+title: "TCC-IRoNL: The Conversation is the Command"
+type: software
+authors:
+  - family-names: "Nwankwo"
+    given-names: "Linus"
+    orcid: "https://orcid.org/0000-0002-1767-2140"
+    affiliation: "Chair of Cyber-Physical Systems, Montanuniversität Leoben"
+  - family-names: "Rueckert"
+    given-names: "Elmar"
+    orcid: "https://orcid.org/0000-0003-1221-8253"
+    affiliation: "Chair of Cyber-Physical Systems, Montanuniversität Leoben"
+url: "https://linusnep.github.io/TCC-IRoNL/"
+repository-code: "https://github.com/LinusNEP/TCC-IRoNL"
+license: CC-BY-4.0
+keywords:
+  - human-robot interaction
+  - large language models
+  - vision-language models
+  - ROS
+  - autonomous robots
+  - natural language interaction
+preferred-citation:
+  type: conference-paper
+  title: "The Conversation is the Command: Interacting with Real-World Autonomous Robots Through Natural Language"
+  authors:
+    - family-names: "Nwankwo"
+      given-names: "Linus"
+      orcid: "https://orcid.org/0000-0002-1767-2140"
+    - family-names: "Rueckert"
+      given-names: "Elmar"
+      orcid: "https://orcid.org/0000-0003-1221-8253"
+  collection-title: "Companion of the 2024 ACM/IEEE International Conference on Human-Robot Interaction"
+  conference:
+    name: "HRI '24"
+    city: "Boulder, CO"
+    country: "US"
+    date-start: "2024-03-11"
+    date-end: "2024-03-14"
+  publisher:
+    name: "Association for Computing Machinery"
+  year: 2024
+  start: 808
+  end: 812
+  isbn: "979-8-4007-0323-2"
+  doi: "10.1145/3610978.3640723"
+  url: "https://doi.org/10.1145/3610978.3640723"
