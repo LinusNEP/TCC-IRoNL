@@ -21,7 +21,7 @@ The example below shows a goal-directed session in the simulated CPS world: the 
 
 ## Videos
 
-The demo video, with real-world and simulation runs of the Unitree Go1, is on [OSF](https://osf.io/cmbw6/files/wzyf6); the GIFs at [README](https://github.com/LinusNEP/TCC-IRoNL#readme) and the [documentation home page](index.md) are excerpts from it. The [project website](https://linusnep.github.io/TCC-IRoNL/) shows the real-world and simulation videos as well.
+The demo video, with real-world and simulation runs of the Unitree Go1, is on [OSF](https://osf.io/cmbw6/files/wzyf6); the GIFs at [README](https://github.com/LinusNEP/TCC-IRoNL#readme) and the [documentation home page](index.md) are excerpts from it. The [project website](https://sites.google.com/view/theconversationisthecommandint/home) shows the real-world and simulation videos as well.
 
 ## Related work
 

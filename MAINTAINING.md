@@ -1,6 +1,6 @@
 # Maintaining TCC-IRoNL
 
-> **This guide is for TCC-IRoNL maintainers.** It covers releasing the `tcc-ironl` package and updating the website and documentation. To use TCC-IRoNL, see the [documentation](https://linusnep.github.io/TCC-IRoNL/docs/); to contribute, see [CONTRIBUTING.md](CONTRIBUTING.md).
+> **This guide is for TCC-IRoNL maintainers.** It covers releasing the `tcc-ironl` package and updating the website and documentation. To use TCC-IRoNL, see the [documentation](https://linusnep.github.io/TCC-IRoNL/); to contribute, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Access required
 
@@ -23,8 +23,8 @@ GitHub Pages serves one site: `.github/workflows/docs.yml`:
 
 | URL | Source |
 | --- | ------ |
-| `https://linusnep.github.io/TCC-IRoNL/` | `website/`, the project website |
-| `https://linusnep.github.io/TCC-IRoNL/docs/` | `docs/`, the documentation |
+| `https://linusnep.github.io/TCC-IRoNL/` | `docs/`, the documentation |
+| `https://linusnep.github.io/TCC-IRoNL/website/` | `website/`, an export of the project website (the original is on Google Sites) |
 
 **Setup:** in the repository's **Settings → Pages**, set **Source** to **GitHub Actions**.
 
@@ -32,8 +32,8 @@ Build and check locally before opening a pull request:
 
 ```bash
 pip install -e ".[docs]"
-rm -rf _site && sphinx-build -W --keep-going -b html docs _site/docs && cp -r website/. _site/
-python -m http.server -d _site 8000      # then open http://localhost:8000/ and /docs/
+rm -rf _site && sphinx-build -W --keep-going -b html docs _site && mkdir -p _site/website && cp -r website/. _site/website/
+python -m http.server -d _site 8000      # then open http://localhost:8000/ and /website/
 ```
 
 `-W` turns warnings into errors, as in CI, so broken cross-references and missing images fail the build.

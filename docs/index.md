@@ -22,7 +22,7 @@ tcc-ironl chat  "Go between the secretary's office and the kitchen twice"   # ne
 # Useful Links
 
 - Paper (HRI '24 Companion, pp. 808–812): [ACM DL](https://doi.org/10.1145/3610978.3640723) · [arXiv:2401.11838](https://arxiv.org/abs/2401.11838)
-- Project website (method, results, poster, 2-minute presentation): [linusnep.github.io/TCC-IRoNL](https://linusnep.github.io/TCC-IRoNL/)
+- Project website (method, results, poster, 2-minute presentation): [Google Sites](https://sites.google.com/view/theconversationisthecommandint/home)
 - Demo video: [OSF](https://osf.io/cmbw6/files/wzyf6); data and resources: [OSF project](https://osf.io/cmbw6/)
 - Related project, Multimodal TCC-IRoNL (HRI '24 workshop): [project website](https://linusnep.github.io/MTCC-IRoNL/) · [arXiv:2403.12273](https://arxiv.org/abs/2403.12273)
 - Code and issues: [github.com/LinusNEP/TCC-IRoNL](https://github.com/LinusNEP/TCC-IRoNL)

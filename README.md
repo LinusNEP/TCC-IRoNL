@@ -4,7 +4,7 @@
 
 **The Conversation is the Command: Interacting with Real-World Autonomous Robots Through Natural Language**
 
-[![Documentation](https://img.shields.io/badge/Docs-linusnep.github.io%2FTCC--IRoNL%2Fdocs-1f72b8.svg)](https://linusnep.github.io/TCC-IRoNL/docs/)
+[![Documentation](https://img.shields.io/badge/Docs-linusnep.github.io%2FTCC--IRoNL-1f72b8.svg)](https://linusnep.github.io/TCC-IRoNL/)
 [![PyPI](https://img.shields.io/pypi/v/tcc-ironl.svg)](https://pypi.org/project/tcc-ironl/)
 [![Paper (HRI '24)](https://img.shields.io/badge/Paper-HRI%20'24-b31b1b.svg)](https://doi.org/10.1145/3610978.3640723)
 [![arXiv](https://img.shields.io/badge/arXiv-2401.11838-b31b1b.svg)](https://arxiv.org/abs/2401.11838)
@@ -12,7 +12,7 @@
 [![Python 3.8+](https://img.shields.io/badge/Python-%E2%89%A53.8-blue.svg)](https://www.python.org/)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
-📖 [Documentation](https://linusnep.github.io/TCC-IRoNL/docs/) | 🌐 [Project Website](https://linusnep.github.io/TCC-IRoNL/) | ⚙️ [Install](https://linusnep.github.io/TCC-IRoNL/docs/installation.html) | 🚀 [Get Started](https://linusnep.github.io/TCC-IRoNL/docs/get_started.html) | 🧰 [Toolkit](https://linusnep.github.io/TCC-IRoNL/docs/toolkit.html) | 🎬 [Demo Video](https://osf.io/cmbw6/files/wzyf6) | 📄 [Paper](https://doi.org/10.1145/3610978.3640723)
+📖 [Documentation](https://linusnep.github.io/TCC-IRoNL/) | 🌐 [Project Website](https://sites.google.com/view/theconversationisthecommandint/home) | ⚙️ [Install](https://linusnep.github.io/TCC-IRoNL/installation.html) | 🚀 [Get Started](https://linusnep.github.io/TCC-IRoNL/get_started.html) | 🧰 [Toolkit](https://linusnep.github.io/TCC-IRoNL/toolkit.html) | 🎬 [Demo Video](https://osf.io/cmbw6/files/wzyf6) | 📄 [Paper](https://doi.org/10.1145/3610978.3640723)
 
 <a href="https://osf.io/cmbw6/files/wzyf6"><img src="https://raw.githubusercontent.com/LinusNEP/TCC-IRoNL/main/Figures/gifAnimation1.gif" width="400px" alt="Simulation demo: Unitree Go1 in Gazebo" /></a>
 <a href="https://osf.io/cmbw6/files/wzyf6"><img src="https://raw.githubusercontent.com/LinusNEP/TCC-IRoNL/main/Figures/real_world_optimize.gif" width="400px" alt="Real-world demo: Unitree Go1 quadruped" /></a>
@@ -42,7 +42,7 @@ export OPENAI_API_KEY=sk-...       # or ANTHROPIC_API_KEY / GEMINI_API_KEY / DEE
 tcc-ironl chat "Go between the secretary's office and the kitchen twice"
 ```
 
-`parse` works offline; `chat` sends your request to the LLM with the same prompt the robot uses and shows the parsed actions. See the [Toolkit](https://linusnep.github.io/TCC-IRoNL/docs/toolkit.html) page for the Python API.
+`parse` works offline; `chat` sends your request to the LLM with the same prompt the robot uses and shows the parsed actions. See the [Toolkit](https://linusnep.github.io/TCC-IRoNL/toolkit.html) page for the Python API.
 
 ## Quick start: simulation with Docker
 
@@ -62,16 +62,16 @@ This starts the ROS core, the Gazebo world with the Go1, the navigation stack, t
 > **"Go between the Secretary's office and the kitchen twice"**
 > **"What can you see around you?"**
 
-For a native ROS Noetic install, the ROMR robot and real-robot deployment, follow the [documentation](https://linusnep.github.io/TCC-IRoNL/docs/):
+For a native ROS Noetic install, the ROMR robot and real-robot deployment, follow the [documentation](https://linusnep.github.io/TCC-IRoNL/):
 
 | | |
 |---|---|
-| [Installation](https://linusnep.github.io/TCC-IRoNL/docs/installation.html) | pip, Docker, or native ROS Noetic |
-| [Get Started](https://linusnep.github.io/TCC-IRoNL/docs/get_started.html) | Go1 and ROMR simulation, example commands |
-| [Architecture](https://linusnep.github.io/TCC-IRoNL/docs/architecture.html) | Nodes, topics and how a command flows through the system |
-| [Configuration](https://linusnep.github.io/TCC-IRoNL/docs/configuration.html) | LLM provider and model, camera topics, destinations, action vocabulary |
-| [Real-Robot Deployment](https://linusnep.github.io/TCC-IRoNL/docs/deployment.html) | Required topics, TF frames and steps for your own robot |
-| [Troubleshooting](https://linusnep.github.io/TCC-IRoNL/docs/troubleshooting.html) | Common errors and fixes |
+| [Installation](https://linusnep.github.io/TCC-IRoNL/installation.html) | pip, Docker, or native ROS Noetic |
+| [Get Started](https://linusnep.github.io/TCC-IRoNL/get_started.html) | Go1 and ROMR simulation, example commands |
+| [Architecture](https://linusnep.github.io/TCC-IRoNL/architecture.html) | Nodes, topics and how a command flows through the system |
+| [Configuration](https://linusnep.github.io/TCC-IRoNL/configuration.html) | LLM provider and model, camera topics, destinations, action vocabulary |
+| [Real-Robot Deployment](https://linusnep.github.io/TCC-IRoNL/deployment.html) | Required topics, TF frames and steps for your own robot |
+| [Troubleshooting](https://linusnep.github.io/TCC-IRoNL/troubleshooting.html) | Common errors and fixes |
 
 ## Updates since publication
 

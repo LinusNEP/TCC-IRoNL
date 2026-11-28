@@ -36,4 +36,4 @@ TCC-IRoNL keeps the LLM away from the motors. The LLM only translates the user's
 | `ultralytics_ros/` | YOLOv8 detection and tracking nodes from [ultralytics_ros](https://github.com/Alpaca-zip/ultralytics_ros), as used for perception in the paper. The default perception node, `vlm_node_SAM.py`, uses SAM and CLIP. |
 | `Docker/`, `docker-compose.yml` | Container images and the one-command simulation setup. |
 | `docs/` | This documentation. |
-| `website/` | The project website [linusnep.github.io/TCC-IRoNL](https://linusnep.github.io/TCC-IRoNL/). |
+| `website/` | An export of the [project website](https://sites.google.com/view/theconversationisthecommandint/home), also served at [linusnep.github.io/TCC-IRoNL/website/](https://linusnep.github.io/TCC-IRoNL/website/). |

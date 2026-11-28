@@ -35,7 +35,7 @@ tcc-ironl = "tcc_ironl.cli:main"
 
 [project.urls]
 Homepage = "https://linusnep.github.io/TCC-IRoNL/"
-Documentation = "https://linusnep.github.io/TCC-IRoNL/docs/"
+Documentation = "https://linusnep.github.io/TCC-IRoNL/"
 Repository = "https://github.com/LinusNEP/TCC-IRoNL"
 Issues = "https://github.com/LinusNEP/TCC-IRoNL/issues"
 Paper = "https://doi.org/10.1145/3610978.3640723"

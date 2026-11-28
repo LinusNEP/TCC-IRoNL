@@ -1,8 +1,8 @@
 name: Docs
 
 # Builds the GitHub Pages site:
-#   /        the project website (website/, a Google Sites export)
-#   /docs/   the Sphinx documentation (docs/)
+#   /           the Sphinx documentation (docs/)
+#   /website/   the project website export (website/)
 # Pull requests only build; pushes to main deploy.
 # Requires Settings > Pages > Source: "GitHub Actions".
 
@@ -32,9 +32,9 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -e ".[docs]"
-      - run: sphinx-build -W --keep-going -b html docs _site/docs
-      - name: Add the project website at the site root
-        run: cp -r website/. _site/
+      - run: sphinx-build -W --keep-going -b html docs _site
+      - name: Add the project website export under /website/
+        run: mkdir -p _site/website && cp -r website/. _site/website/
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:

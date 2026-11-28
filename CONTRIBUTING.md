@@ -17,7 +17,7 @@ pip install -e ".[all,test]"
 pytest
 ```
 
-To work on the ROS nodes, follow the native install in the [documentation](https://linusnep.github.io/TCC-IRoNL/docs/installation.html). `install_python_deps.sh` installs this checkout in editable mode, so your changes to `tcc_ironl/` take effect on the robot without reinstalling.
+To work on the ROS nodes, follow the native install in the [documentation](https://linusnep.github.io/TCC-IRoNL/installation.html). `install_python_deps.sh` installs this checkout in editable mode, so your changes to `tcc_ironl/` take effect on the robot without reinstalling.
 
 ## Where changes go
 
